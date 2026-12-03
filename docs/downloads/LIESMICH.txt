@@ -1,0 +1,1 @@
+Lege hier das Handbuch als PDF ab. Der Dateiname wird in Sources/SiteGenerator/Site.swift (manualFileName) eingetragen.
