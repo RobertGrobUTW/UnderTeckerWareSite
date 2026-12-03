@@ -47,7 +47,7 @@ let homePage = Page(
     alternatePath: "en/index.html",
     content: """
     <section class="hero hero-logo">
-      <img src="/images/UTW Logo.png" alt="Logo von \(Site.name)" width="600" height="425">
+      <img src="/images/utw-logo.png" alt="Logo von \(Site.name)" width="1024" height="1024">
       <div>
         <h1>\(Site.name)</h1>
         <p class="lead">\(Site.tagline)</p>
@@ -208,7 +208,7 @@ let homePageEnglish = Page(
     alternatePath: "index.html",
     content: """
     <section class="hero hero-logo">
-      <img src="/images/UTW Logo.png" alt="\(Site.name) logo" width="600" height="425">
+      <img src="/images/utw-logo.png" alt="\(Site.name) logo" width="1024" height="1024">
       <div>
         <h1>\(Site.name)</h1>
         <p class="lead">\(Site.taglineEnglish)</p>
