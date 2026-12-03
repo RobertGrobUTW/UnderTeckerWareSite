@@ -121,6 +121,8 @@ let imprintPage = Page(
     """
 )
 
+// WICHTIG: Abschnitt 2 (USA-Übermittlung, EU-US Data Privacy Framework) regelmäßig prüfen –
+// siehe Hinweis ganz oben in README.md. Die englische Fassung muss gleich bleiben.
 let privacyPage = Page(
     path: "datenschutzerklarung/index.html",
     title: "Datenschutzerklärung",
@@ -142,9 +144,10 @@ let privacyPage = Page(
     Website auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist
     Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und
     zuverlässigen Bereitstellung der Website. Dabei können Daten in die USA übermittelt werden.
-    Einzelheiten finden Sie in der
+    GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich
+    auf den Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023
+    (Art. 45 DSGVO). Einzelheiten finden Sie in der
     <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
-    <!-- TODO: Rechtsgrundlage der USA-Übermittlung prüfen (z. B. EU-US Data Privacy Framework) und ggf. hier nennen. -->
 
     <h2>3. Keine Cookies, kein Tracking</h2>
     <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Trackingdienste und
@@ -156,10 +159,16 @@ let privacyPage = Page(
     dafür nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
     <h2>5. Unsere Apps</h2>
-    <!-- TODO: Beschreiben, ob und welche Daten StuffProvider und StuffOrganizer verarbeiten
-         (z. B. nur lokal auf dem Gerät, iCloud). Diese Seite ist oft als Datenschutz-URL im App Store hinterlegt. -->
-    <p>Informationen zur Datenverarbeitung in unseren Apps erhalten Sie auf Anfrage unter
-    <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
+    <p>StuffProvider und StuffOrganizer speichern alle Daten ausschließlich lokal auf Ihren
+    Geräten sowie – zur Synchronisierung zwischen Ihren Geräten – mittels Core Data und
+    CloudKit in Ihrer privaten iCloud. Wir selbst erhalten keine dieser Daten und haben
+    keinen Zugriff darauf. Für die Speicherung in iCloud gilt die
+    <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie von Apple</a>.</p>
+    <p>Sie können den lesenden und schreibenden Zugriff auf Ihre Daten über einen
+    Freigabelink mit anderen Apple-Nutzerinnen und -Nutzern teilen. Diese erhalten dann
+    über ihre eigene Apple-ID Zugriff auf die geteilten Daten. Ob, mit wem und wie lange
+    Sie Daten teilen, entscheiden allein Sie; eine Freigabe können Sie jederzeit beenden.</p>
+    <p>Bei Fragen erreichen Sie uns unter <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
 
     <h2>6. Ihre Rechte</h2>
     <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der
@@ -295,9 +304,10 @@ let privacyPageEnglish = Page(
     GitHub processes technically necessary data, in particular your IP address, in order to
     deliver the website and keep it secure. The legal basis is Art. 6 (1) (f) GDPR; our
     legitimate interest is the secure and reliable provision of the website. Data may be
-    transferred to the USA in the process. For details, see
+    transferred to the USA in the process. GitHub is certified under the EU-U.S. Data Privacy
+    Framework; the transfer is based on the European Commission’s adequacy decision of
+    10 July 2023 (Art. 45 GDPR). For details, see
     <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
-    <!-- TODO: Keep in sync with the German version once the legal basis for the US transfer is added. -->
 
     <h2>3. No cookies, no tracking</h2>
     <p>This website does not set cookies, does not use analytics or tracking services and
@@ -309,9 +319,14 @@ let privacyPageEnglish = Page(
     this purpose and no statutory retention obligations apply.</p>
 
     <h2>5. Our apps</h2>
-    <!-- TODO: Keep in sync with the German version once the apps' data processing is described. -->
-    <p>Information about data processing in our apps is available on request at
-    <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
+    <p>StuffProvider and StuffOrganizer store all data exclusively on your devices and –
+    to synchronize it across your devices – in your private iCloud using Core Data and
+    CloudKit. We do not receive any of this data and have no access to it. Storage in
+    iCloud is subject to <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+    <p>You can share read and write access to your data with other Apple users via a share
+    link. They then access the shared data with their own Apple Account. Whether, with whom
+    and for how long you share data is entirely up to you; you can stop sharing at any time.</p>
+    <p>If you have any questions, contact us at <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
 
     <h2>6. Your rights</h2>
     <p>You have the right of access, rectification, erasure, restriction of processing,

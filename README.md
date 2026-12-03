@@ -2,6 +2,16 @@
 
 Statische Website für www.underteckerware.de, erzeugt mit einem kleinen Swift-Programm und gehostet über GitHub Pages.
 
+> [!IMPORTANT]
+> **Regelmäßig prüfen: USA-Übermittlung in der Datenschutzerklärung**
+>
+> Abschnitt 2 der Datenschutzerklärung (deutsch und englisch, `Sources/SiteGenerator/Pages.swift`) stützt die Übermittlung an GitHub in die USA auf das EU-US Data Privacy Framework (Art. 45 DSGVO). Diese Aussage stimmt nur, solange Folgendes gilt:
+>
+> 1. **GitHub ist weiterhin zertifiziert.** Auf https://www.dataprivacyframework.gov/list nach „GitHub“ suchen (gelistet als Microsoft-Unternehmen) und prüfen, ob der Eintrag aktiv ist.
+> 2. **Das Data Privacy Framework ist weiterhin gültig.** Das EU-Gericht hat es im September 2025 bestätigt (Rechtssache Latombe), ein Rechtsmittel beim Europäischen Gerichtshof kann noch anhängig sein. Wird das Framework aufgehoben, muss Abschnitt 2 in beiden Sprachen angepasst werden.
+>
+> Zuletzt geprüft: _noch nicht_
+
 ## Seite neu erzeugen
 
 1. `Package.swift` in Xcode öffnen.

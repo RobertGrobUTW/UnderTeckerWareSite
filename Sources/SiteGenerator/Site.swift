@@ -3,8 +3,8 @@
 
 enum Site {
     static let name = "UnderTeckerWare"
-    static let tagline = "Apps für iOS, macOS und watchOS"
-    static let taglineEnglish = "Apps for iOS, macOS and watchOS"
+    static let tagline = "Apps für iOS, macOS, tvOS und watchOS"
+    static let taglineEnglish = "Apps for iOS, macOS, tvOS and watchOS"
     static let domain = "www.underteckerware.de"
 
     // Angaben für Impressum und Datenschutz
