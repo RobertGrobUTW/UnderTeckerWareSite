@@ -41,7 +41,7 @@ func appTiles(language: Language) -> String {
 let homePage = Page(
     path: "index.html",
     title: "Start",
-    description: "UnderTeckerWare entwickelt Apps für iOS, macOS und watchOS.",
+    description: "UnderTeckerWare entwickelt Apps für iOS, macOS, tvOS und watchOS.",
     navKey: "home",
     language: .de,
     alternatePath: "en/index.html",
@@ -193,7 +193,7 @@ let notFoundPage = Page(
 let homePageEnglish = Page(
     path: "en/index.html",
     title: "Home",
-    description: "UnderTeckerWare develops apps for iOS, macOS and watchOS.",
+    description: "UnderTeckerWare develops apps for iOS, macOS, tvOS and watchOS.",
     navKey: "home",
     language: .en,
     alternatePath: "index.html",
