@@ -54,6 +54,7 @@ func navigation(for page: Page) -> (nav: String, footer: String) {
             nav: """
             \(navLink("/", "Start", key: "home", current: page.navKey))
                   \(navLink("/stuff-provider/", "StuffProvider", key: "stuff", current: page.navKey))
+                  \(navLink("/retro-games/bertha/", "Retro Games", key: "retro", current: page.navKey))
                   \(navLink("/#kontakt", "Kontakt", key: "contact", current: page.navKey))
                   \(languageSwitch)
             """,
@@ -67,6 +68,7 @@ func navigation(for page: Page) -> (nav: String, footer: String) {
             nav: """
             \(navLink("/en/", "Home", key: "home", current: page.navKey))
                   \(navLink("/en/stuff-provider/", "StuffProvider", key: "stuff", current: page.navKey))
+                  \(navLink("/en/retro-games/bertha/", "Retro Games", key: "retro", current: page.navKey))
                   \(navLink("/en/#contact", "Contact", key: "contact", current: page.navKey))
                   \(languageSwitch)
             """,

@@ -18,6 +18,9 @@ enum Site {
     // App-Store-Links
     static let stuffProviderAppStoreURL = "https://apps.apple.com/de/app/stuff-provider/id6755074902"
     static let stuffOrganizerAppStoreURL = "https://apps.apple.com/de/app/stuff-organizer/id6755068160"
+    /// Noch nicht im App Store: nil zeigt "Demnächst im App Store" statt des Buttons.
+    /// Nach der Veröffentlichung den Link eintragen (mit /de/ wie oben).
+    static let berthaAppStoreURL: String? = nil
 
     // Handbuch als PDF. Die Datei gehört nach Static/downloads/
     static let manualFileName = "StuffProviderManual-V0.1e.pdf"
