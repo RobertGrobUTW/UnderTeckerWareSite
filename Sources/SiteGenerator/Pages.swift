@@ -3,8 +3,9 @@
 // Die englischen Seiten liegen unter /en/.
 
 /// App-Symbol aus Media.xcassets; main.swift kopiert die Bilder nach docs/images/.
-func appIcon(_ name: String, alt: String) -> String {
-    "<img class=\"app-icon\" src=\"/images/\(name).png\" alt=\"\(escape(alt))\" width=\"768\" height=\"768\">"
+/// `size` ist die Pixelgröße der Datei (BERTHA!s Symbol hat 256 statt 768).
+func appIcon(_ name: String, alt: String, size: Int = 768) -> String {
+    "<img class=\"app-icon\" src=\"/images/\(name).png\" alt=\"\(escape(alt))\" width=\"\(size)\" height=\"\(size)\">"
 }
 
 /// Englische Seiten verlinken ohne Länderkennung ("/de/"), damit der App Store
@@ -62,6 +63,17 @@ let homePage = Page(
         <p>Verleihen Sie Gegenstände Ihrer Organisation an Mitarbeitende oder Mitglieder
         und behalten Sie den Überblick, wer was wann zurückgeben muss.</p>
         <p><a class="button" href="/stuff-provider/">Mehr erfahren</a></p>
+      </div>
+    </section>
+
+    <section class="card feature">
+      <a href="/retro-games/bertha/">\(appIcon("berthaicon", alt: "App-Symbol von BERTHA!", size: 256))</a>
+      <div>
+        <h2>BERTHA! On-You-Go</h2>
+        <p>Unser erstes Spiel – \(Site.berthaAppStoreURL == nil ? "demnächst im App Store" : "jetzt im App Store").</p>
+        <p>Eine leuchtende Vektor-Arcade-Hommage an Bertha Benz, die 1888 mit dem ersten Auto
+        die erste Fernfahrt der Geschichte unternahm. Für iPhone, iPad, Mac, Apple TV und Apple Watch.</p>
+        <p><a class="button" href="/retro-games/bertha/">Mehr erfahren</a></p>
       </div>
     </section>
 
@@ -168,6 +180,24 @@ let privacyPage = Page(
     Freigabelink mit anderen Apple-Nutzerinnen und -Nutzern teilen. Diese erhalten dann
     über ihre eigene Apple-ID Zugriff auf die geteilten Daten. Ob, mit wem und wie lange
     Sie Daten teilen, entscheiden allein Sie; eine Freigabe können Sie jederzeit beenden.</p>
+    <p><strong>Retro Gaming Series (BERTHA! On-You-Go, OTTO! High-You-Fly)</strong><br>
+    Die Spiele erheben keine personenbezogenen Daten. Es gibt keine Werbung, kein Tracking,
+    keine Analyse und kein Konto.</p>
+    <ul>
+      <li><strong>Highscores und Einstellungen</strong> speichern die Spiele auf Ihrem Gerät und
+      gleichen die Highscores (Initialen, Punkte, Etappe, Gerätetyp) über CloudKit in Ihrer
+      privaten iCloud ab. Wir selbst erhalten diese Daten nicht und haben keinen Zugriff darauf.</li>
+      <li><strong>Game Center:</strong> Wenn Sie bei Game Center angemeldet sind, übermittelt das
+      Spiel Ihre Punktzahl und Ihre Erfolge an Apples Game Center. Bestenlisten zeigen anderen
+      Spielern Ihren Game-Center-Spitznamen und Ihre Punkte. Dafür gilt die
+      <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie von Apple</a>.
+      Game Center lässt sich in den Einstellungen Ihres Geräts abschalten.</li>
+      <li><strong>Absturzberichte:</strong> Wenn Sie in den Einstellungen Ihres Geräts zugestimmt
+      haben, Analysedaten mit App-Entwicklern zu teilen, stellt Apple uns anonyme Absturzberichte
+      und Nutzungsstatistiken bereit.</li>
+      <li><strong>TestFlight:</strong> Als Tester sehen wir Ihren Namen und Ihre E-Mail-Adresse aus
+      der Einladung sowie das Feedback und die Absturzberichte, die Sie über TestFlight senden.</li>
+    </ul>
     <p>Bei Fragen erreichen Sie uns unter <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
 
     <h2>6. Ihre Rechte</h2>
@@ -223,6 +253,17 @@ let homePageEnglish = Page(
         <p>Lend your organization’s items to staff or members and always know
         who has to return what, and when.</p>
         <p><a class="button" href="/en/stuff-provider/">Learn more</a></p>
+      </div>
+    </section>
+
+    <section class="card feature">
+      <a href="/en/retro-games/bertha/">\(appIcon("berthaicon", alt: "BERTHA! app icon", size: 256))</a>
+      <div>
+        <h2>BERTHA! On-You-Go</h2>
+        <p>Our first game – \(Site.berthaAppStoreURL == nil ? "coming soon to the App Store" : "available now on the App Store").</p>
+        <p>A glowing vector arcade homage to Bertha Benz, who took the first car on the first
+        long-distance journey in 1888. For iPhone, iPad, Mac, Apple TV and Apple Watch.</p>
+        <p><a class="button" href="/en/retro-games/bertha/">Learn more</a></p>
       </div>
     </section>
 
@@ -326,6 +367,23 @@ let privacyPageEnglish = Page(
     <p>You can share read and write access to your data with other Apple users via a share
     link. They then access the shared data with their own Apple Account. Whether, with whom
     and for how long you share data is entirely up to you; you can stop sharing at any time.</p>
+    <p><strong>Retro Gaming Series (BERTHA! On-You-Go, OTTO! High-You-Fly)</strong><br>
+    The games collect no personal data. There are no ads, no tracking, no analytics and
+    no account.</p>
+    <ul>
+      <li><strong>Highscores and settings</strong> are stored on your device, and the highscores
+      (initials, score, stage, device type) are synced through CloudKit in your private iCloud.
+      We don’t receive this data and have no access to it.</li>
+      <li><strong>Game Center:</strong> if you are signed in to Game Center, the game sends your
+      score and achievements to Apple’s Game Center. Leaderboards show your Game Center nickname
+      and score to other players. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy
+      policy</a> applies. You can turn Game Center off in your device’s settings.</li>
+      <li><strong>Crash reports:</strong> if you have agreed in your device’s settings to share
+      analytics with app developers, Apple provides us with anonymous crash reports and usage
+      statistics.</li>
+      <li><strong>TestFlight:</strong> as a tester, we see your name and email address from the
+      invitation, and the feedback and crash reports you send through TestFlight.</li>
+    </ul>
     <p>If you have any questions, contact us at <a href="mailto:\(Site.email)">\(Site.email)</a>.</p>
 
     <h2>6. Your rights</h2>
@@ -336,7 +394,238 @@ let privacyPageEnglish = Page(
     """
 )
 
+// MARK: - Retro Games
+
+/// App-Store-Button eines Spiels, oder "Demnächst im App Store", solange es noch nicht erschienen ist.
+func gameStoreButton(name: String, appStoreURL: String?, language: Language) -> String {
+    guard let appStoreURL else {
+        return "<p class=\"coming-soon\">\(language == .en ? "Coming soon to the App Store" : "Demnächst im App Store")</p>"
+    }
+    let url = localizedAppStoreURL(appStoreURL, language: language)
+    let label = language == .en ? "\(name) on the App Store" : "\(name) im App Store"
+    return "<p><a class=\"button\" href=\"\(escape(url))\">\(label)</a></p>"
+}
+
+/// Bildschirmfoto mit Bildunterschrift (JPEG aus Media.xcassets, ohne eingebrannte Unterschrift).
+func screenshot(_ name: String, width: Int, height: Int, caption: String, watch: Bool = false) -> String {
+    """
+    <figure class="shot\(watch ? " shot-watch" : "")">
+          <img src="/images/\(name).jpg" alt="\(escape(caption))" width="\(width)" height="\(height)" loading="lazy">
+          <figcaption>\(escape(caption))</figcaption>
+        </figure>
+    """
+}
+
+let berthaPage = Page(
+    path: "retro-games/bertha/index.html",
+    title: "BERTHA! On-You-Go",
+    description: "BERTHA! On-You-Go: eine leuchtende Vektor-Arcade-Hommage an Bertha Benz für iPhone, iPad, Mac, Apple TV und Apple Watch.",
+    navKey: "retro",
+    language: .de,
+    alternatePath: "en/retro-games/bertha/index.html",
+    content: """
+    <section class="hero hero-logo">
+      \(appIcon("berthaicon", alt: "App-Symbol von BERTHA!", size: 256))
+      <div>
+        <h1>BERTHA! On-You-Go</h1>
+        <p class="lead">Retro arcade drive of 1888</p>
+        \(gameStoreButton(name: "BERTHA!", appStoreURL: Site.berthaAppStoreURL, language: .de))
+      </div>
+    </section>
+
+    <section>
+      <p>Fahr das erste Auto durch ein Labyrinth aus Benzin und entgegenkommenden Kutschen.
+      Mit Bertha Benz’ Dreirad-Motorwagen fährst du durch fünf Spuren, sammelst jeden Tropfen
+      Benzin und weichst den Pferdekutschen aus, die dir entgegenkommen. Wechsle an den Durchfahrten die Spur,
+      gib Gas, brems ab und behalte die Nerven: Auch die Kutschen wechseln die Spur.</p>
+      <p>Jede Etappe ist ein Ort ihrer Route, von Mannheim nach Pforzheim und zurück. Tank in der
+      Wieslocher Apotheke, achte auf Schlagbäume und Schlamm, und entkomme einer Kutsche im
+      allerletzten Moment: Deinen REAL NEAR MISS siehst du noch einmal in Zeitlupe.</p>
+      <div class="shots">
+        \(screenshot("bertha-iphone", width: 1400, height: 644, caption: "iPhone: Benzin sammeln, Kutschen ausweichen"))
+        \(screenshot("bertha-mac", width: 1400, height: 875, caption: "Mac: dein knappstes Entkommen in Zeitlupe"))
+        \(screenshot("bertha-tv", width: 1400, height: 788, caption: "Apple TV: Etappe 5, Pforzheim"))
+        \(screenshot("bertha-watch", width: 422, height: 514, caption: "Apple Watch: neuer Highscore", watch: true))
+      </div>
+    </section>
+
+    <section>
+      <h2>Zu Ehren von Bertha Benz</h2>
+      <p>Im August 1888 fuhr Bertha Benz (1849–1944) mit dem ersten Auto die erste Fernfahrt der
+      Geschichte: 106 km von Mannheim nach Pforzheim. Unterwegs kaufte sie Benzin in einer Apotheke
+      und reparierte den Wagen selbst.</p>
+      <p>BERTHA! ist das erste Spiel der Retro Gaming Series von \(Site.name): Vektor-Arcade-Spiele
+      zu Ehren von Pionierinnen und Pionieren.</p>
+    </section>
+
+    <section>
+      <h2>Auf jedem Gerät</h2>
+      <ul>
+        <li>iPhone, iPad, Mac, Apple TV und Apple Watch – ein Kauf für alle Geräte</li>
+        <li>Gamecontroller an iPhone, iPad, Mac und Apple TV, für linke wie rechte Hand</li>
+        <li>Hot Seat für bis zu 4 Spieler an einem Gerät</li>
+        <li>Highscores über iCloud auf allen deinen Geräten, Game Center mit Bestenlisten und Erfolgen</li>
+        <li>Keine Werbung, keine In-App-Käufe, kein Tracking, kein Konto</li>
+      </ul>
+    </section>
+
+    <section id="hilfe">
+      <h2>Hilfe</h2>
+      <details>
+        <summary>Wie spiele ich?</summary>
+        <p>Spurwechsel passieren an der nächsten Durchfahrt in der Wand; vorher kannst du sie schon
+        anfordern.</p>
+        <ul>
+          <li><strong>iPhone und iPad:</strong> IN und OUT wechseln die Spur zur Mitte bzw. nach außen,
+          SLOW und FAST ändern das Tempo. Oder du neigst das Gerät (abschaltbar in den Einstellungen,
+          „Tilt Control“). Tippen aufs Spielfeld pausiert, Doppeltippen beendet das Spiel.</li>
+          <li><strong>Mac:</strong> Pfeiltasten oder WASD; Return oder Leertaste startet, P oder Esc
+          pausiert, Q beendet ein pausiertes Spiel.</li>
+          <li><strong>Apple TV:</strong> Auf der Touch-Fläche der Siri Remote wischen, Klicken startet,
+          Play/Pause pausiert.</li>
+          <li><strong>Apple Watch:</strong> Oben und unten tippen ändert das Tempo, links und rechts die
+          Spur; Neigen und die Digital Crown gehen auch. Doppelt in die Mitte tippen pausiert.
+          Ein langer Druck auf dem Startbildschirm öffnet die Einstellungen.</li>
+          <li><strong>Gamecontroller:</strong> Steuerkreuz oder Stick; die vier Tasten rechts sind ein
+          zweites Steuerkreuz.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Meine Highscores fehlen auf einem anderen Gerät</summary>
+        <p>Die Highscores gleichen sich über iCloud ab. Melde dich auf allen Geräten mit demselben
+        Apple Account bei iCloud an und gib dem Abgleich einen Moment Zeit. Die Apple Watch zeigt
+        nur ihre eigenen fünf besten Ergebnisse.</p>
+      </details>
+      <details>
+        <summary>Wie lösche ich die Highscores?</summary>
+        <p>In den Einstellungen des Spiels: „Clear Highscores…“ (auf iPhone und iPad über das
+        Zahnrad, auf dem Mac unter Bertha! › Einstellungen…). Auf iPhone, iPad und Apple TV geht es
+        auch in der Einstellungen-App unter „Bertha!“; das Spiel fragt dann noch einmal nach. Die
+        Tabelle wird auf allen deinen Geräten gelöscht.</p>
+      </details>
+      <details>
+        <summary>Game Center zeigt keine Erfolge oder Bilder</summary>
+        <p>Melde dich in den Einstellungen deines Geräts bei Game Center an. Neue Erfolge und ihre
+        Bilder brauchen manchmal eine Weile, bis sie auf jedem Gerät erscheinen; ein Neustart des
+        Geräts hilft oft.</p>
+      </details>
+      <p>Noch eine Frage oder einen Fehler gefunden? Schreib uns an
+      <a href="mailto:\(Site.email)">\(Site.email)</a>, am besten mit deinem Gerät und seiner
+      Systemversion.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz</h2>
+      <p>BERTHA! erhebt keine personenbezogenen Daten. Einzelheiten stehen in unserer
+      <a href="/datenschutzerklarung/">Datenschutzerklärung</a> (Abschnitt 5).</p>
+    </section>
+    """
+)
+
+let berthaPageEnglish = Page(
+    path: "en/retro-games/bertha/index.html",
+    title: "BERTHA! On-You-Go",
+    description: "BERTHA! On-You-Go: a glowing vector arcade homage to Bertha Benz for iPhone, iPad, Mac, Apple TV and Apple Watch.",
+    navKey: "retro",
+    language: .en,
+    alternatePath: "retro-games/bertha/index.html",
+    content: """
+    <section class="hero hero-logo">
+      \(appIcon("berthaicon", alt: "BERTHA! app icon", size: 256))
+      <div>
+        <h1>BERTHA! On-You-Go</h1>
+        <p class="lead">Retro arcade drive of 1888</p>
+        \(gameStoreButton(name: "BERTHA!", appStoreURL: Site.berthaAppStoreURL, language: .en))
+      </div>
+    </section>
+
+    <section>
+      <p>Drive the first car through a maze of fuel and oncoming carriages. Take Bertha Benz’s
+      three-wheeler round five lanes, collect every drop of fuel, and dodge the horse-drawn
+      carriages coming the other way. Change lanes at the openings, speed up, slow down, and keep
+      your nerve: the carriages change lanes too.</p>
+      <p>Each stage is a town of her route, from Mannheim to Pforzheim and back. Fill up at the
+      Wiesloch pharmacy, mind the toll gates and the mud, and escape a carriage at the very last
+      moment: you’ll see your REAL NEAR MISS again in slow motion.</p>
+      <div class="shots">
+        \(screenshot("bertha-iphone", width: 1400, height: 644, caption: "iPhone: collect fuel, dodge the carriages"))
+        \(screenshot("bertha-mac", width: 1400, height: 875, caption: "Mac: your closest escape in slow motion"))
+        \(screenshot("bertha-tv", width: 1400, height: 788, caption: "Apple TV: stage 5, Pforzheim"))
+        \(screenshot("bertha-watch", width: 422, height: 514, caption: "Apple Watch: a new highscore", watch: true))
+      </div>
+    </section>
+
+    <section>
+      <h2>In honour of Bertha Benz</h2>
+      <p>In August 1888, Bertha Benz (1849–1944) took the first car on the first long-distance
+      journey: 106 km from Mannheim to Pforzheim, buying fuel at a pharmacy and mending the car
+      on the way.</p>
+      <p>BERTHA! is the first game of \(Site.name)’s Retro Gaming Series: vector arcade games in
+      honour of pioneers.</p>
+    </section>
+
+    <section>
+      <h2>On every device</h2>
+      <ul>
+        <li>iPhone, iPad, Mac, Apple TV and Apple Watch – one purchase for all of them</li>
+        <li>Game controllers on iPhone, iPad, Mac and Apple TV, for either hand</li>
+        <li>Hot seat for up to 4 players on one device</li>
+        <li>Highscores synced through iCloud to all your devices, Game Center leaderboards and achievements</li>
+        <li>No ads, no in-app purchases, no tracking, no account</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <details>
+        <summary>How do I play?</summary>
+        <p>Lane changes happen at the next opening in the wall; you can ask for one before you get
+        there.</p>
+        <ul>
+          <li><strong>iPhone and iPad:</strong> IN and OUT change lanes towards the centre or away
+          from it, SLOW and FAST change the speed. Or tilt the device (switch it off in the settings,
+          “Tilt Control”). Tap the board to pause, double-tap to end the game.</li>
+          <li><strong>Mac:</strong> arrow keys or WASD; Return or Space starts, P or Esc pauses,
+          Q ends a paused game.</li>
+          <li><strong>Apple TV:</strong> swipe on the Siri Remote’s touch surface, click to start,
+          Play/Pause pauses.</li>
+          <li><strong>Apple Watch:</strong> tap the top or bottom to change speed, left or right to
+          change lanes; tilting and the Digital Crown work too. Double-tap the centre to pause.
+          A long press on the title screen opens the settings.</li>
+          <li><strong>Game controllers:</strong> D-pad or stick; the four buttons on the right are a
+          second D-pad.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>My highscores are missing on another device</summary>
+        <p>The highscores sync through iCloud. Sign in to iCloud with the same Apple Account on all
+        your devices and give the sync a moment. The Apple Watch shows only its own best five.</p>
+      </details>
+      <details>
+        <summary>How do I clear the highscores?</summary>
+        <p>In the game’s settings: “Clear Highscores…” (on iPhone and iPad through the gear button,
+        on the Mac under Bertha! › Settings…). On iPhone, iPad and Apple TV it’s also in the Settings
+        app under “Bertha!”; the game then asks once more. The table is cleared on all your devices.</p>
+      </details>
+      <details>
+        <summary>Game Center shows no achievements or images</summary>
+        <p>Sign in to Game Center in your device’s settings. New achievements and their images
+        sometimes take a while to appear on every device; restarting the device often helps.</p>
+      </details>
+      <p>Another question, or found a bug? Write to
+      <a href="mailto:\(Site.email)">\(Site.email)</a>, ideally with your device and its system
+      version.</p>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>BERTHA! collects no personal data. The details are in our
+      <a href="/en/privacy/">privacy policy</a> (section 5).</p>
+    </section>
+    """
+)
+
 let allPages = [
-    homePage, stuffProviderPage, imprintPage, privacyPage, notFoundPage,
-    homePageEnglish, stuffProviderPageEnglish, imprintPageEnglish, privacyPageEnglish,
+    homePage, stuffProviderPage, berthaPage, imprintPage, privacyPage, notFoundPage,
+    homePageEnglish, stuffProviderPageEnglish, berthaPageEnglish, imprintPageEnglish, privacyPageEnglish,
 ]
