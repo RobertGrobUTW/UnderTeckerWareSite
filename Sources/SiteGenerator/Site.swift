@@ -23,6 +23,6 @@ enum Site {
     static let berthaAppStoreURL: String? = nil
 
     // Handbuch als PDF. Die Datei gehört nach Static/downloads/
-    static let manualFileName = "StuffProviderManual-V0.1e.pdf"
+    static let manualFileName = "StuffProviderManual-1.3.pdf"
     static var manualPath: String { "/downloads/\(manualFileName)" }
 }

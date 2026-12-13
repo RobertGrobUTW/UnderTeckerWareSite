@@ -147,6 +147,7 @@ h2 { font-size: 1.3rem; margin: 32px 0 8px; }
   background: #000;
 }
 .shot-watch img { max-width: 211px; margin: 0 auto; border-radius: 24px; }
+.shot-phone img { max-width: 300px; margin: 0 auto; border-radius: 24px; }
 .shot figcaption {
   margin-top: 6px;
   font-size: 0.9rem;
@@ -187,6 +188,8 @@ nav .lang {
   font-weight: 600;
 }
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.buttons p { margin: 0; }
+.hero .buttons { margin-top: 14px; }
 
 .site-footer {
   border-top: 1px solid var(--line);
