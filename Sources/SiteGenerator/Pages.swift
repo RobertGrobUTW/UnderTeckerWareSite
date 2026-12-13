@@ -52,6 +52,8 @@ let homePage = Page(
       <div>
         <h1>\(Site.name)</h1>
         <p class="lead">\(Site.tagline)</p>
+        <p>Benannt nach Kirchheim unter Teck, meiner Heimatstadt unterhalb der Burg Teck – und ja,
+        solche Wortspiele mag ich: „Undertaker“ ist das englische Wort für Bestatter.</p>
       </div>
     </section>
 
@@ -87,22 +89,149 @@ let homePage = Page(
 let stuffProviderPage = Page(
     path: "stuff-provider/index.html",
     title: "StuffProvider",
-    description: "StuffProvider und StuffOrganizer: Gegenstände einer Organisation ausgeben und zurücknehmen.",
+    description: "StuffProvider und StuffOrganizer: Gegenstände einer Organisation verleihen und wissen, wer was hat – seit wann und bis wann.",
     navKey: "stuff",
     language: .de,
     alternatePath: "en/stuff-provider/index.html",
     content: """
-    <section class="hero">
-      <h1>StuffProvider und StuffOrganizer</h1>
-      <p class="lead">Gegenstände Ihrer Organisation verwalten</p>
+    <section class="hero hero-logo">
+      \(appIcon("stuffprovidericon", alt: "App-Symbol von StuffProvider"))
+      <div>
+        <h1>StuffProvider und StuffOrganizer</h1>
+        <p class="lead">Wer hat welches Gerät – seit wann und bis wann?</p>
+        <div class="buttons">
+          \(gameStoreButton(name: "StuffProvider", appStoreURL: Site.stuffProviderAppStoreURL, language: .de))
+          \(gameStoreButton(name: "StuffOrganizer", appStoreURL: Site.stuffOrganizerAppStoreURL, language: .de))
+        </div>
+      </div>
     </section>
 
     <section>
-      <p>Mit StuffProvider geben Sie Gegenstände für einige Tage an Mitarbeitende oder
-      Mitglieder Ihrer Organisation aus und nehmen sie wieder zurück – zum Beispiel
-      Bücher, Kameras oder Werkzeuge.</p>
-      \(appTiles(language: .de))
-      <p><a href="\(Site.manualPath)">Handbuch (PDF)</a></p>
+      <p>Verleihen Sie die Dinge Ihrer Organisation an ihre Leute – und wissen Sie jederzeit, wer was hat,
+      seit wann und bis wann. Für Musikschulen, Schulen, Bibliotheken, Vereine, Firmen und Werkstätten:
+      für alle, die ihre Verleihliste heute auf Papier oder in einer Tabelle führen.</p>
+      <p>Zwei Apps arbeiten zusammen: <strong>StuffOrganizer</strong> auf dem Mac verwaltet den Bestand und
+      die Personen, <strong>StuffProvider</strong> auf iPhone und iPad gibt aus und nimmt zurück – per QR-Code
+      oder aus Listen. Die Daten liegen in Ihrer privaten iCloud; ein Server oder ein Konto bei uns ist nicht nötig.</p>
+      <div class="shots">
+        \(screenshot("sp-overview-de", width: 1400, height: 693, caption: "Auf dem Mac einrichten, mit iPhone und iPad ausgeben"))
+      </div>
+    </section>
+
+    <section>
+      <h2>Auf dem Mac: StuffOrganizer</h2>
+      <ul>
+        <li>Gegenstände mit Kategorien und Zuständen (z. B. „in Reparatur“ oder „verloren“), Personen mit Gruppen</li>
+        <li>Eigene Benennungen: aus „Objekt“ wird „Instrument“, aus „Person“ wird „Mitglied“</li>
+        <li>QR-Etiketten in einstellbarer Größe drucken oder als PDF exportieren</li>
+        <li>Listen mit Numbers und Excel austauschen: kopieren, einsetzen, als CSV exportieren und importieren</li>
+        <li>Backups als Datei und automatisch; mehrere Organisationen in einer App</li>
+        <li>Kolleginnen und Kollegen einladen, mit ihrem eigenen Apple Account</li>
+      </ul>
+      <div class="shots">
+        \(screenshot("sp-labels-de", width: 1400, height: 875, caption: "StuffOrganizer: QR-Etiketten für die Instrumente"))
+      </div>
+    </section>
+
+    <section>
+      <h2>Auf iPhone und iPad: StuffProvider</h2>
+      <ul>
+        <li>Gegenstände und Person scannen oder in Listen wählen, Zeitraum einstellen, ausgeben</li>
+        <li>Mehrere Gegenstände in einer Ausgabe</li>
+        <li>Zurücknehmen und verlängern, auch einzelne Gegenstände einer Ausleihe</li>
+        <li>Gegenstände für einen späteren Zeitraum reservieren, damit sie dann nicht anderweitig verliehen werden</li>
+        <li>Sehen, was gerade verliehen und was überfällig ist</li>
+      </ul>
+      <div class="shots">
+        \(screenshot("sp-handout-de", width: 598, height: 1300, caption: "Ausgabe: zwei Instrumente für 90 Tage", phone: true))
+        \(screenshot("sp-takeback-de", width: 598, height: 1300, caption: "Rücknahme: die laufenden Ausleihen", phone: true))
+      </div>
+    </section>
+
+    <section>
+      <h2>Kostenlos und Abos</h2>
+      <p>Beide Apps sind kostenlos. Mit allen Funktionen verwalten Sie bis zu 20 Gegenstände und 20 Personen,
+      gezählt über alle Organisationen, die Ihnen gehören.</p>
+      <p>Für größere Organisationen gibt es in StuffOrganizer monatliche Abos für bis zu 50, 100, 500 oder
+      1000 Gegenstände und Personen. Das Abo gilt für alle Ihre Organisationen und für alle Kolleginnen und
+      Kollegen, die Sie einladen; sie brauchen kein eigenes. Die Preise zeigt der App Store in Ihrer Währung.</p>
+    </section>
+
+    <section id="hilfe">
+      <h2>Hilfe</h2>
+      <details>
+        <summary>Wie fange ich an?</summary>
+        <p>Installieren Sie StuffOrganizer auf dem Mac und StuffProvider auf iPhone oder iPad, alle mit
+        demselben Apple Account und mit eingeschaltetem iCloud. Beim ersten Start legen die Apps eine
+        Beispiel-Organisation an, mit der Sie alles ausprobieren können. Ihre eigene Organisation legen Sie in
+        StuffOrganizer unter Ablage › „Neue Organisation …“ an. Gegenstände und Personen fügen Sie mit + hinzu
+        oder übernehmen sie aus Numbers oder Excel; dann drucken Sie die QR-Etiketten und geben mit StuffProvider aus.</p>
+      </details>
+      <details>
+        <summary>Wie lade ich eine Kollegin oder einen Kollegen ein?</summary>
+        <p>Für Ihre eigenen Geräte mit demselben Apple Account ist keine Einladung nötig. Für andere Apple Accounts:
+        StuffOrganizer › Einstellungen › „Datenzugang“.</p>
+        <ol>
+          <li>Mit + hinzufügen: ein Name für Ihre Liste, die E-Mail-Adresse ihres Apple Accounts und eine Berechtigung.</li>
+          <li>Auswählen und „Zugang erlauben“ klicken; iCloud braucht dafür einen Moment.</li>
+          <li>„Einladen zu ‚…‘ …“ klicken und den Link per Mail, Nachrichten oder auf anderem Weg senden.</li>
+          <li>Die Kollegin öffnet den Link auf ihrem iPhone, iPad oder Mac und nimmt die Einladung an.</li>
+        </ol>
+        <p>„Minimal“ erlaubt das Ausgeben und Zurücknehmen; „Nur Gegenstände“, „Nur Personen“ und „Gegenstände
+        und Personen“ erlauben zusätzlich das Bearbeiten in StuffOrganizer auf dem eigenen Mac. Mit „Datenzugang
+        entziehen“ beenden Sie den Zugang jederzeit.</p>
+      </details>
+      <details>
+        <summary>Was steht in den QR-Codes der Etiketten?</summary>
+        <p>Nur die ID des Gegenstands oder der Person: ein zufälliger Code (eine UUID), den die App beim Anlegen
+        vergibt. Namen, Adressen oder andere persönliche Daten stehen nicht darin. Wer ein Etikett mit einer
+        anderen App scannt, sieht nur diesen Code. Die Etiketten drucken Sie in StuffOrganizer unter Ablage ›
+        „Druck &amp; Export …-Etiketten“; Größe, Schrift und Seitenformat lassen sich einstellen.</p>
+      </details>
+      <details>
+        <summary>Wie übernehme ich meine Liste aus Excel oder Numbers?</summary>
+        <p>Kopieren Sie die Zeilen samt Kopfzeile und setzen Sie sie in StuffOrganizer mit Bearbeiten › Einsetzen
+        (⌘V) ein, oder importieren Sie eine CSV-Datei unter Ablage › „Importiere …-Daten“. Die Spalten werden an
+        der Kopfzeile erkannt, z. B. „Name“, „Kategorie“, „Zustand“ oder „Vorname“, „Nachname“, „Gruppe“.</p>
+        <p>Probieren Sie es zuerst mit wenigen Zeilen und prüfen Sie das Ergebnis. Einsetzen lässt sich
+        widerrufen, ein Import nicht: Sichern Sie vor einem größeren Import ein Backup. Was die Spalte „id“
+        bewirkt, erklärt das Handbuch (Abschnitt 5).</p>
+      </details>
+      <details>
+        <summary>Was passiert, wenn die Grenze erreicht ist?</summary>
+        <p>Dann lassen sich keine weiteren Gegenstände oder Personen hinzufügen; Ausgeben und Zurücknehmen gehen
+        weiter. Erst wenn die Grenze überschritten ist, etwa nach dem Ende eines Abos, sind keine Ausgaben mehr
+        möglich, und StuffOrganizer zeigt einen Hinweis. Entfernen Sie dann Gegenstände oder Personen, oder
+        schließen Sie ein Abo ab.</p>
+      </details>
+      <details>
+        <summary>Wie sichere ich meine Daten?</summary>
+        <p>iCloud gleicht die Daten zwischen Ihren Geräten ab. Zusätzlich sichert StuffOrganizer die aktuelle
+        Organisation unter Ablage › „Sichere in Backupdatei …“ in eine Datei, und legt automatisch Backups an
+        (die letzten zehn je Organisation). Zurück holen Sie sie mit „Überschreibe aus Backup …“ oder als neue
+        Organisation mit „Neue Organisation …“.</p>
+      </details>
+      <details>
+        <summary>Wie lösche ich eine Organisation?</summary>
+        <p>In StuffOrganizer unter Ablage › „Lösche Organisation …“. Die Organisation wird aus iCloud gelöscht,
+        auf allen Geräten und für alle Eingeladenen. Das lässt sich nicht rückgängig machen; sichern Sie vorher
+        ein Backup.</p>
+      </details>
+      <details>
+        <summary>Auf einem neuen Gerät fehlen meine Organisationen</summary>
+        <p>Melden Sie sich mit demselben Apple Account bei iCloud an und bleiben Sie online. Beim ersten Start
+        wartet die App, bis Ihre Organisationen aus iCloud geladen sind, und zeigt, wie viele noch fehlen. Das
+        dauert manchmal einige Minuten.</p>
+      </details>
+      <p>Alles Weitere steht im <a href="\(Site.manualPath)">Handbuch (PDF, englisch)</a>. Noch eine Frage oder
+      einen Fehler gefunden? Schreiben Sie uns an <a href="mailto:\(Site.email)">\(Site.email)</a>, am besten
+      mit Gerät und Systemversion.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz</h2>
+      <p>Alle Daten liegen in Ihrer privaten iCloud; wir erhalten keine davon. Einzelheiten stehen in unserer
+      <a href="/datenschutzerklarung/">Datenschutzerklärung</a> (Abschnitt 5).</p>
     </section>
 
     <p class="footnote">Die Apps wurden mit Unterstützung von Claude (Anthropic) getestet.</p>
@@ -244,6 +373,7 @@ let homePageEnglish = Page(
       <div>
         <h1>\(Site.name)</h1>
         <p class="lead">\(Site.taglineEnglish)</p>
+        <p>Named after Kirchheim unter Teck, my hometown below Teck Castle, and yes, the pun is intended.</p>
       </div>
     </section>
 
@@ -279,22 +409,144 @@ let homePageEnglish = Page(
 let stuffProviderPageEnglish = Page(
     path: "en/stuff-provider/index.html",
     title: "StuffProvider",
-    description: "StuffProvider and StuffOrganizer: hand out and take back your organization’s items.",
+    description: "StuffProvider and StuffOrganizer: lend your organization’s things and always know who has what, since when and until when.",
     navKey: "stuff",
     language: .en,
     alternatePath: "stuff-provider/index.html",
     content: """
-    <section class="hero">
-      <h1>StuffProvider and StuffOrganizer</h1>
-      <p class="lead">Manage your organization’s stuff</p>
+    <section class="hero hero-logo">
+      \(appIcon("stuffprovidericon", alt: "StuffProvider app icon"))
+      <div>
+        <h1>StuffProvider and StuffOrganizer</h1>
+        <p class="lead">Track who has which equipment – since when and until when</p>
+        <div class="buttons">
+          \(gameStoreButton(name: "StuffProvider", appStoreURL: Site.stuffProviderAppStoreURL, language: .en))
+          \(gameStoreButton(name: "StuffOrganizer", appStoreURL: Site.stuffOrganizerAppStoreURL, language: .en))
+        </div>
+      </div>
     </section>
 
     <section>
-      <p>With StuffProvider you hand out items to the staff or members of your
-      organization for a few days and take them back again – for example books,
-      cameras or tools.</p>
-      \(appTiles(language: .en))
-      <p><a href="\(Site.manualPath)">Manual (PDF)</a></p>
+      <p>Lend your organization’s things to its people – and always know who has what, since when and
+      until when. For music schools, schools, libraries, clubs, companies and workshops: for anyone who keeps
+      a lending list on paper or in a spreadsheet today.</p>
+      <p>Two apps work together: <strong>StuffOrganizer</strong> on the Mac keeps the inventory and the persons,
+      <strong>StuffProvider</strong> on iPhone and iPad hands out and takes back – by QR code or from lists.
+      The data is kept in your private iCloud; no server and no account with us is needed.</p>
+      <div class="shots">
+        \(screenshot("sp-overview-en", width: 1400, height: 693, caption: "Set up on the Mac, hand out on iPhone and iPad"))
+      </div>
+    </section>
+
+    <section>
+      <h2>On the Mac: StuffOrganizer</h2>
+      <ul>
+        <li>Items with categories and conditions (e.g. “in repair” or “lost”), persons with groups</li>
+        <li>Your own words: “object” becomes “instrument”, “person” becomes “member”</li>
+        <li>QR labels in an adjustable size, printed or exported as a PDF</li>
+        <li>Exchange lists with Numbers and Excel: copy, paste, export and import as CSV</li>
+        <li>Backups to a file and automatic backups; several organizations in one app</li>
+        <li>Invite colleagues, with their own Apple Account</li>
+      </ul>
+      <div class="shots">
+        \(screenshot("sp-labels-en", width: 1400, height: 875, caption: "StuffOrganizer: QR labels for the instruments"))
+      </div>
+    </section>
+
+    <section>
+      <h2>On iPhone and iPad: StuffProvider</h2>
+      <ul>
+        <li>Scan the items and the person, or choose them in lists, set the period, hand out</li>
+        <li>Several items in one handout</li>
+        <li>Take back and extend, also single items of a loan</li>
+        <li>Reserve items for a later period, so that they aren’t lent out then</li>
+        <li>See what is lent out right now, and what is overdue</li>
+      </ul>
+      <div class="shots">
+        \(screenshot("sp-handout-en", width: 598, height: 1300, caption: "Handout: two instruments for 90 days", phone: true))
+        \(screenshot("sp-takeback-en", width: 598, height: 1300, caption: "Takeback: the current loans", phone: true))
+      </div>
+    </section>
+
+    <section>
+      <h2>Free and subscriptions</h2>
+      <p>Both apps are free. With all functions you manage up to 20 items and 20 persons, counted over all
+      organizations you own.</p>
+      <p>Larger organizations subscribe monthly in StuffOrganizer for up to 50, 100, 500 or 1000 items and
+      persons. The subscription covers all your organizations and all colleagues you invite; they don’t need
+      one of their own. The App Store shows the prices in your currency.</p>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <details>
+        <summary>How do I start?</summary>
+        <p>Install StuffOrganizer on the Mac and StuffProvider on iPhone or iPad, all with the same Apple Account
+        and with iCloud turned on. On the first launch, the apps create a sample organization to try everything
+        out. Create your own organization in StuffOrganizer with File › “New Organization …”. Add items and
+        persons with +, or bring them from Numbers or Excel; then print the QR labels and hand out with StuffProvider.</p>
+      </details>
+      <details>
+        <summary>How do I invite a colleague?</summary>
+        <p>Your own devices with the same Apple Account need no invitation. For other Apple Accounts:
+        StuffOrganizer › Settings › “Data Access”.</p>
+        <ol>
+          <li>Add the colleague with +: a name for your list, the email address of their Apple Account, and a permission.</li>
+          <li>Select them and click “grant access”; iCloud needs a moment for it.</li>
+          <li>Click “Invite to ‘…’ …” and send the link by Mail, Messages or any other way.</li>
+          <li>Your colleague opens the link on their iPhone, iPad or Mac and accepts the invitation.</li>
+        </ol>
+        <p>“Minimal” allows handing out and taking back; “Only stuff”, “Only persons” and “Stuff and persons”
+        also allow editing in StuffOrganizer on their own Mac. “revoke access” ends the access at any time.</p>
+      </details>
+      <details>
+        <summary>What is in the QR codes of the labels?</summary>
+        <p>Only the ID of the item or person: a random code (a UUID) that the app gives it when it is created.
+        No names, addresses or other personal data. Someone who scans a label with another app sees just this
+        code. Print the labels in StuffOrganizer with File › “Print &amp; Export …-Labels”; size, font and page
+        format can be set.</p>
+      </details>
+      <details>
+        <summary>How do I bring my list from Excel or Numbers?</summary>
+        <p>Copy the rows with their header row and paste them into StuffOrganizer with Edit › Paste (⌘V), or
+        import a CSV file with File › “Import …-Data”. The columns are recognized by the header row, e.g.
+        “Name”, “Category”, “Condition” or “First Name”, “Last Name”, “Group”.</p>
+        <p>Try a few rows first and check the result. A paste can be undone, an import can’t: save a backup
+        before a larger import. The manual (section 5) explains what the “id” column does.</p>
+      </details>
+      <details>
+        <summary>What happens at the limit?</summary>
+        <p>No further items or persons can be added; handing out and taking back go on. Only when the limit is
+        exceeded, e.g. after a subscription ended, handouts stop and StuffOrganizer shows a warning. Then remove
+        items or persons, or subscribe.</p>
+      </details>
+      <details>
+        <summary>How do I back up my data?</summary>
+        <p>iCloud syncs the data between your devices. In addition, StuffOrganizer saves the current
+        organization into a file with File › “Save to Backup …”, and makes automatic backups (the last ten per
+        organization). Restore them with “Override from Backup …”, or as a new organization with
+        “New Organization …”.</p>
+      </details>
+      <details>
+        <summary>How do I delete an organization?</summary>
+        <p>In StuffOrganizer with File › “Delete Organization …”. The organization is deleted from iCloud, on all
+        devices and for everyone invited. This can’t be undone; save a backup first.</p>
+      </details>
+      <details>
+        <summary>My organizations are missing on a new device</summary>
+        <p>Sign in to iCloud with the same Apple Account and stay online. On the first launch the app waits until
+        your organizations have arrived from iCloud and shows how many are still loading. This can take a few
+        minutes.</p>
+      </details>
+      <p>Everything else is in the <a href="\(Site.manualPath)">manual (PDF)</a>. Another question, or found a
+      bug? Write to <a href="mailto:\(Site.email)">\(Site.email)</a>, ideally with your device and its system
+      version.</p>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>All data is kept in your private iCloud; we receive none of it. The details are in our
+      <a href="/en/privacy/">privacy policy</a> (section 5).</p>
     </section>
 
     <p class="footnote">The apps have been tested with the assistance of Claude (Anthropic).</p>
@@ -411,9 +663,9 @@ func gameStoreButton(name: String, appStoreURL: String?, language: Language) -> 
 }
 
 /// Bildschirmfoto mit Bildunterschrift (JPEG aus Media.xcassets, ohne eingebrannte Unterschrift).
-func screenshot(_ name: String, width: Int, height: Int, caption: String, watch: Bool = false) -> String {
+func screenshot(_ name: String, width: Int, height: Int, caption: String, watch: Bool = false, phone: Bool = false) -> String {
     """
-    <figure class="shot\(watch ? " shot-watch" : "")">
+    <figure class="shot\(watch ? " shot-watch" : "")\(phone ? " shot-phone" : "")">
           <img src="/images/\(name).jpg" alt="\(escape(caption))" width="\(width)" height="\(height)" loading="lazy">
           <figcaption>\(escape(caption))</figcaption>
         </figure>
