@@ -104,6 +104,8 @@ let stuffProviderPage = Page(
       \(appTiles(language: .de))
       <p><a href="\(Site.manualPath)">Handbuch (PDF)</a></p>
     </section>
+
+    <p class="footnote">Die Apps wurden mit Unterstützung von Claude (Anthropic) getestet.</p>
     """
 )
 
@@ -294,6 +296,8 @@ let stuffProviderPageEnglish = Page(
       \(appTiles(language: .en))
       <p><a href="\(Site.manualPath)">Manual (PDF)</a></p>
     </section>
+
+    <p class="footnote">The apps have been tested with the assistance of Claude (Anthropic).</p>
     """
 )
 
@@ -519,6 +523,9 @@ let berthaPage = Page(
       <p>BERTHA! erhebt keine personenbezogenen Daten. Einzelheiten stehen in unserer
       <a href="/datenschutzerklarung/">Datenschutzerklärung</a> (Abschnitt 5).</p>
     </section>
+
+    <p class="footnote">Jedes Spiel der Retro Gaming Series beruht auf einem älteren Originalspiel;
+    wir würdigen diese Vorlage dankbar. Das Spiel wurde mit Unterstützung von Claude (Anthropic) entwickelt.</p>
     """
 )
 
@@ -622,6 +629,9 @@ let berthaPageEnglish = Page(
       <p>BERTHA! collects no personal data. The details are in our
       <a href="/en/privacy/">privacy policy</a> (section 5).</p>
     </section>
+
+    <p class="footnote">Each game of the Retro Gaming Series is based on an older original game,
+    and we gratefully acknowledge that inspiration. The game has been developed with the support of Claude (Anthropic).</p>
     """
 )
 

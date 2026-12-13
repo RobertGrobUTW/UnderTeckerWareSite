@@ -162,6 +162,15 @@ details {
 summary { cursor: pointer; font-weight: 600; }
 details[open] summary { margin-bottom: 4px; }
 
+/* Fußnote am Ende einer Seite: Hinweise auf Vorbilder und Werkzeuge */
+.footnote {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 nav .lang {
   border: 1px solid var(--line);
   border-radius: 999px;
